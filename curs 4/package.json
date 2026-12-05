@@ -1,0 +1,26 @@
+{
+  "name": "cofetarie",
+  "version": "1.0.0",
+  "description": "Site pentru o cofetarie",
+  "keywords": [
+    "cofetarie",
+    "prajituri",
+    "fursecuri",
+    "tort de ciocolata"
+  ],
+  "license": "ISC",
+  "author": "Irina Ciocan",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "sass": "^1.107.1",
+    "sharp": "^0.35.5"
+  }
+}
