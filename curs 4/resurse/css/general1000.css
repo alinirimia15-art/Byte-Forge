@@ -1,6 +1,6 @@
 html {
     font-size: 14px;
-    trasition: font-size 0.3s ease;
+    transition: font-size 0.3s ease;
 }
 
 body {
@@ -9,26 +9,26 @@ body {
     --culoare-highlight-deschis: #F2E43A;
     --culoare-highlight-cald: #F2BF3A;
     --culoare-neutru-rece: #5A6B9D;
-    --body-padding: 1.5rem;
+    --padding-lateral: 2rem;
     margin: 0;
     overflow-x: clip;
+    --gap-grid: 1.5rem;
 }
 
 
 
 #grid-pagina {
     display: grid;
-    grid-template-columns: minmax(2, 2fr) minmax(0, 1fr);
-    grid-template-areas: 
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
         "welcome   welcome  "
         "promotii promotii  "
+        "produse   produse  "
         "orar        orar     "
         "evaluari-clienti evenimente "
-        "fig1     evenimente "   
-        "fig1     index-intrebari " 
+        "fig1     evenimente "
+        "fig1     index-intrebari "
         "fig2     index-intrebari ";
-    padding: 4%;
-    grid-gap: 2rem;
 }
 
 p.intro {
@@ -53,9 +53,12 @@ p.intro {
     font-size: 1.2rem;
 }
 
-iframe {
-    max-width: 700px;
-    width: 100%;
+#grid-pagina img,
+#grid-pagina video,
+#grid-pagina iframe {
+    width: 90%;
+    min-width: 12rem;
+    max-width: 35rem;
 }
 
 

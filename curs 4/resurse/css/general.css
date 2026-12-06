@@ -29,6 +29,7 @@ body {
     --culoare-secundara: #3AC9F2;
     --culoare-highlight-deschis: #F2E43A;
     --culoare-highlight-cald: #F2BF3A;
+    --culoare-background: #a5cfed;
     --culoare-rece: #5A6B9D;
     --bg-accent: var(--culoare-principala);
     --bg-highlight: var(--culoare-highlight-deschis);
@@ -40,8 +41,11 @@ body {
 body {
     margin-top: 0;
     margin-bottom: 0;
-    --body-padding: 5rem;
+    --padding-lateral: 5rem;
     --padding-intern: 4%;
+    --padding-zona-text: 1.25rem;
+    --gap-grid: 2rem;
+
     color: var(--text-muted);
     /*am adaugat doua imagini de background separandu-le cu virgula*/
     /* background-color: var(--culoare-mov); */
@@ -54,8 +58,8 @@ body {
 
     /*imaginea de background sa acopere tot containerul*/
     background-size: cover;
-    padding-left: var(--body-padding);
-    padding-right: var(--body-padding);
+    padding-left: var(--padding-lateral);
+    padding-right: var(--padding-lateral);
     padding-top: 0;
     padding-bottom: 0;
 
@@ -81,7 +85,7 @@ body.dark {
 
 main {
     --main-border: 1px solid rgb(95, 94, 94);
-    background: var(--bg-highlight);
+    background: var(--culoare-secundara);
 
     border-left: var(--main-border);
     border-right: var(--main-border);
@@ -125,20 +129,46 @@ h1>span {
 
     grid-template-columns: 1fr 1fr 1.2fr 0.8fr;
     /*spatiu intre celulele de grid*/
-    grid-gap: 2rem;
+    gap: var(--gap-grid);
 }
 
-#grid-pagina section {
+header,
+footer {
+
+    background-color: var(--border-accent);
+    border-radius: 1rem 1rem 0 0;
+    padding: var(--padding-zona-text);
+
+}
+
+header h1 {
+    margin-bottom: 0;
+}
+
+#grid-pagina section,
+#grid-pagina>figure {
     /* outline:1px solid orange; */
-    border: 10px dotted var(--culoare-principala);
+    border: 5px dotted var(--culoare-principala);
+    background-color: var(--culoare-background);
     padding: 1rem;
     min-width: 0;
+    border-radius: 1rem;
+    padding: var(--padding-zona-text);
 }
 
 #grid-pagina>figure {
-    border: 10px dotted var(--culoare-principala);
+    border: 5px dotted var(--culoare-principala);
     min-width: 0;
     padding: 1rem;
+}
+
+#grid-pagina img,
+#grid-pagina video,
+#grid-pagina iframe {
+    width: 85%;
+    min-width: 14rem;
+    max-width: 45rem;
+    height: auto;
 }
 
 figure {
@@ -367,8 +397,8 @@ hr.prajituri {
 
 
 footer {
-    background-color: var(--culoare-roz-inchis);
-    color: white;
+    text-color: var(--text-muted);
+
     padding-left: var(--padding-intern);
     padding-right: var(--padding-intern);
     padding-top: 1rem;

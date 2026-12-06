@@ -1,38 +1,48 @@
-html{
-    font-size:10px;
+html {
+    font-size: 10px;
     transition: font-size 0.3s ease;
 }
 
-body{
-    --spatiere--pagina:0;
+body {
+    --spatiere--pagina: 0;
     margin: 0;
     overflow-x: clip;
+    --gap-grid: 1rem;
+    --padding-lateral: 1rem;
 }
 
-main{
+main {
 
-    --spatiere--pagina:1.5rem;
+    --spatiere--pagina: 1.5rem;
     padding-inline: var(--spatiere--pagina);
 }
 
 
-.container-iframe{
+.container-iframe {
     display: none;
 }
 
-#grid-pagina{
+#grid-pagina {
     display: block;
 }
 
 
-#grid-galerie img{
+#grid-galerie img {
     max-width: 50%;
     height: auto;
 }
 
+#grid-pagina img,
+#grid-pagina video,
+#grid-pagina iframe {
+    width: 100%;
+    min-width: 8rem;
+    max-width: 100%;
+}
+
 *,
-*:before, 
-*:after{
+*:before,
+*:after {
     animation: none !important;
     animation-duration: 0.1s !important;
 }
