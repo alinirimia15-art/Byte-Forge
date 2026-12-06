@@ -31,6 +31,10 @@ body {
     --culoare-highlight-cald: #F2BF3A;
     --culoare-background: #a5cfed;
     --culoare-rece: #5A6B9D;
+    --culoare-iframe: #ffffff;
+    --gradient-negru:black;
+    --gradient-alb:white;
+    --text-tab:rgb(34, 200, 136);
     --bg-accent: var(--culoare-principala);
     --bg-highlight: var(--culoare-highlight-deschis);
     --border-accent: var(--culoare-highlight-cald);
@@ -221,67 +225,90 @@ figure img {
 .container-iframe {
     display: flex;
     flex-direction: column;
-    width: 560px;
+    width: 100%;
+    max-width: 100%;
 }
 
 
 .taburi-iframe {
     display: flex;
-    flex-direction: row-reverse;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content:space-between;
+    align-items: stretch;
+    gap: 2rem;
 }
 
 .taburi-iframe a {
-    display: block;
-    width: 100px;
-    height: 50px;
-    border: 1px solid var(--culoare-mov);
-    background-color: var(--culoare-roz-inchis);
-    text-align: center;
-    text-decoration: none;
-    font-weight: bold;
-    color: aliceblue;
-    transition: all 1s linear;
+  position: relative;
+  flex:0 1  auto;
+  display: flex;
+  height: 4rem;
+  max-width: 6rem;
+  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0.6rem 0.9rem;
+  font-weight: 600;
+  color: var(--text-tab);
+  background-color:var(--culoare-iframe);
+  border: 0.3rem solid var(--culoare-iframe);
+  outline: 0.3rem solid var(--text-tab);
+  box-shadow:inset 0px 0px 5px 5px var(--text-tab);
+  text-shadow: 0px 0px 10px var(--culoare-iframe);
+  border-radius: 0 0 2rem 2rem;
+  transition: color 0.4s ease, border-color 0.4s ease;
+  z-index: 1;
 }
 
+.taburi-iframe a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -999;
+  border-radius: 0 0 2rem 2rem;
+  background: linear-gradient(
+    to bottom,
+    var(--gradient-negru) 0%,
+    var(--gradient-alb) 100%
+  );
+  opacity: 0.8;
+  transition: opacity 0.9s ease;
+}
+.taburi-iframe a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0 0 2rem 2rem;   
+    box-shadow:inset 0px 0px 5px 5px var(--text-tab);
+    z-index:1;
 
-
-
-
-
-.taburi-iframe a {
-    text-decoration: none;
-    width: 100px;
-
-    /*ca sa se comporte ca un bloc paentru a-i seta dimensiuni
-    */
-    display: block;
-
-    border: 1px solid var(--culoare-roz-inchis);
-
-    /*rotunjesc doar colturile de sus:*/
-    border-top-right-radius: 10px;
-    border-top-left-radius: 10px;
-    padding-top: 5px;
-    /* height:100px ; */
-    background-image: linear-gradient(white, white 50%, var(--cl-marcare));
-    color: var(--culoare-mov);
-    transition: all 0.5s linear;
-    text-align: center;
 }
 
-
-.taburi-iframe a:hover {
-    background-color: green;
-    color: white;
-
-    /*ca sa anulez efectul gradientului si sa se vada imaginea din spate*/
-    background-image: none;
-    background-color: var(--culoare-roz-inchis);
+.taburi-iframe a:hover::before,
+.taburi-iframe a:focus-visible::before {
+  opacity: 0;
 }
 
+.taburi-iframe a:hover,
+.taburi-iframe a:focus-visible {
+    background-size: 100% 100%;
+    color: var(--gradient-negru);
+}
 
-
-
+.container-iframe iframe {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background-color: var(--fundal-iframe);
+  border: 10px solid var(--text-tab);
+  box-shadow: 0px 0px 10px 2px var(--culoare-principala);
+  margin-top: 0.5rem;
+}
 
 figcaption {
     text-align: center;
