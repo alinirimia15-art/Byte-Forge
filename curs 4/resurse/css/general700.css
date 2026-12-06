@@ -1,15 +1,18 @@
 html{
     font-size:10px;
+    transition: font-size 0.3s ease;
 }
 
 body{
     --spatiere--pagina:0;
     margin: 0;
+    overflow-x: clip;
 }
 
 main{
 
-    --spatiere--pagina:15px;
+    --spatiere--pagina:1.5rem;
+    padding-inline: var(--spatiere--pagina);
 }
 
 
@@ -23,5 +26,13 @@ main{
 
 
 #grid-galerie img{
-    width: 50%;
+    max-width: 50%;
+    height: auto;
+}
+
+*,
+*:before, 
+*:after{
+    animation: none !important;
+    animation-duration: 0.1s !important;
 }

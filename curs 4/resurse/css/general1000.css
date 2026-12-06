@@ -1,57 +1,64 @@
-html{
-    font-size:14px;
+html {
+    font-size: 14px;
+    trasition: font-size 0.3s ease;
 }
 
-body{
-    --body-padding:1.5rem;
-    margin:0;
+body {
+    --culoare-principala: #3B6AF2;
+    --culoare-secundara: #3AC9F2;
+    --culoare-highlight-deschis: #F2E43A;
+    --culoare-highlight-cald: #F2BF3A;
+    --culoare-neutru-rece: #5A6B9D;
+    --body-padding: 1.5rem;
+    margin: 0;
+    overflow-x: clip;
 }
 
 
 
-#grid-pagina{
-    display:grid;
-    grid-template-columns: 2fr 3fr;
-    grid-template-areas: "welcome   welcome  " 
-                         "promotii promotii  "
-                         "anunturi anunturi"
-                         "orar     orar     "
-                         "orar     orar      "
-                         "fig1     produse   "
-                         "fig2     produse   "
-                         "fig3     produse   "
-                         "index-intrebari     index-intrebari ";
-    padding:4%;
-    grid-gap:2rem;
+#grid-pagina {
+    display: grid;
+    grid-template-columns: minmax(2, 2fr) minmax(0, 1fr);
+    grid-template-areas: 
+        "welcome   welcome  "
+        "promotii promotii  "
+        "orar        orar     "
+        "evaluari-clienti evenimente "
+        "fig1     evenimente "   
+        "fig1     index-intrebari " 
+        "fig2     index-intrebari ";
+    padding: 4%;
+    grid-gap: 2rem;
 }
 
-p.intro{
+p.intro {
     text-align: left;
     text-align-last: left;
 }
 
-.fg-img img{
-    border-radius:50%;
-    box-shadow:0 0 0.5rem grey;
+.fg-img img {
+    border-radius: 50%;
+    box-shadow: 0 0 0.5rem var(--culoare-neutru-rece);
+    height: auto;
+    max-width: 100%;
 }
 
-.intro-oferte div{
-    border:1px solid grey;
-    width:4.7rem;
-    margin-right:0.4rem;
-    line-height:40px;
-    max-height:40px;
-
+.intro-oferte div {
+    border: 1px solid var(--culoare-neutru-rece);
+    width: 4.7rem;
+    margin-right: 0.4rem;
+    line-height: 2.5rem;
+    min-height: 2.5rem;
     font-family: 'Dancing Script', cursive;
-    font-size:1.2rem;
+    font-size: 1.2rem;
 }
 
-iframe{
-    max-width:700px;
-    width:100%;
+iframe {
+    max-width: 700px;
+    width: 100%;
 }
 
 
-#container-video{
+#container-video {
     display: none;
 }
