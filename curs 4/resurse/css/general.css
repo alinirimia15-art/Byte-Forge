@@ -24,14 +24,15 @@ html{
 /* acesta este stilul pentru ecran mare*/
 
 body{
-    --culoare-mov:#C886FF; /* --culoare-principala-tema */
-	--culoare-roz-inchis:rgb(229,173,198);
-	--culoare-roz-inchis-t:rgb(229,173,198,0.5);
-    --cl-marcare:rgb(255,219,235);
-    --cl-light-t:rgba(255,255,255,0.7);
-    --cl-text:var(--cl-text);
-    --imag-body-backgr:url("../imagini/background-bomboane.jpg");
-    --gradient-body:linear-gradient(transparent, transparent 30%, white 50%, transparent 70%, transparent);
+    --culoare-principala:#3B6AF2; 
+	--culoare-secundara:#3AC9F2;
+	--culoare-highlight-deschis:#F2E43A;
+    --culoare-highlight-cald:#F2BF3A;
+    --culoare-rece:#5A6B9D;
+    --bg-accent: var(--culoare-principala);
+    --bg-highlight: var(--culoare-highlight-deschis);
+    --border-accent: var(--culoare-highlight-cald);
+    --text-muted: var(--culoare-rece);
 }
 
 
@@ -39,9 +40,8 @@ body{
     margin-top:0;
     margin-bottom:0;
     --body-padding:5rem;
-
     --padding-intern:4%;
-    color:var(--cl-text);
+    color:var(--text-muted);
     /*am adaugat doua imagini de background separandu-le cu virgula*/
     /* background-color: var(--culoare-mov); */
     --gradient1 :var(--gradient-body), var(--imag-body-backgr);
@@ -73,12 +73,12 @@ body.dark{
     --cl-light-t:rgba(255,255,255,0.2);
     --cl-text:white;
     text-shadow:0px 0px 2px black,0px 0px 1px black,0px 0px 1px black;
-    --imag-body-backgr:url("../imagini/background-bomboane-dark.jpg");
+    --imag-body-backgr:url("../imagini/galerie/technology-background-modern-abstract-luxury-geometric-shape-premium-wallpaper-for-template-backdrop-brochure-poster-website-or-banner-free-vector.jpg");
     --gradient-body:linear-gradient(transparent, transparent 25%, rgba(255,255,255,0.5) 50%, transparent 75%, transparent);
 }
 
 main{
-    --main-border:1px solid grey;
+    --main-border:1px solid rgb(95, 94, 94);
     background:var(--cl-light-t);
     
     border-left:var(--main-border);
