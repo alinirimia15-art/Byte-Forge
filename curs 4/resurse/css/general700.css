@@ -46,3 +46,13 @@ main {
     animation: none !important;
     animation-duration: 0.1s !important;
 }
+
+.tabel-scroll {
+  overflow-x: auto;
+}
+
+#tab-orar {
+  border-spacing: 0;
+  min-width: 36rem;
+  width: 100%;
+}

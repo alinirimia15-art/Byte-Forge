@@ -1,39 +1,52 @@
-#orar{
-    display: flex;
-    flex-direction:column;
-    align-items: center;
+
+.tabel-scroll {
+  width: 100%;
+  max-width: 100%;
 }
 
-#tab-orar{
-    counter-reset: ct-orar;
-    --tip-zi:"Lucr";
-    text-align:center;
+#tab-orar {
+    caption-side: bottom;
+    color: var(--gradient-negru);
+    with: 100%;
+    border: 2px solid var(--culoare-neutru-rece);
+    border-collapse: separate;
+    border-spacing: 0.5rem;
 }
 
-
-#tab-orar td, #tab-orar th{
-    border:1px solid var(--culoare-roz-inchis);
-    padding:0.2rem;
-    
-}
-#tab-orar{
-    border-collapse:collapse;
+#tab-orar caption {
+  margin-top: 0.5rem;
+  font-weight: 600;
 }
 
+#tab-orar th,
+#tab-orar td {
+  padding: 0.6rem 0.75rem;
+  border: 2px solid var(--border-accent);
+}
 
-#tab-orar tbody tr{
-    counter-increment: ct-orar;
+#tab-orar thead th {
+  background-color: var(--culoare-principala);
+  color: var(--fundal-iframe);
 }
-#tab-orar tbody tr:nth-child(6){
-    
-    counter-reset: ct-orar;
+
+#tab-orar tbody tr:nth-child(odd) {
+  background-color: var(--culoare-secundara);
 }
-#tab-orar tbody tr:nth-child(n+6){
-    --tip-zi:"W";
-} 
-#tab-orar tr td:first-child{
-    background:var(--culoare-roz-inchis-t);
+
+#tab-orar tbody tr:nth-child(even) {
+  background-color: var(--culoare-highlight-deschis);
 }
-#tab-orar tr td:first-child::before{
-    content: var(--tip-zi) counter(ct-orar);
+
+#tab-orar tbody tr {
+  transition: background-color 0.5s ease;
+}
+
+#tab-orar tbody tr:hover {
+  background-color: var(--culoare-highlight-cald);
+}
+
+#tab-orar tfoot td {
+  background-color: var(--culoare-neutru-rece);
+  color: var(--fundal-iframe);
+  font-weight: 600;
 }
