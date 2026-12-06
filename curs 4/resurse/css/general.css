@@ -110,8 +110,8 @@ h1 {
 }
 
 
-h1>span {
-    font-family: 'Dancing Script', cursive;
+h1 {
+    font-family: 'Space Grotesk', system-ui, sans-serif, -apple-system;;
 }
 
 #grid-pagina {
@@ -329,11 +329,6 @@ hr.prajituri {
     clear: both;
 }
 
-
-#welcome {
-    /*height:100%;*/
-}
-
 #welcome .anunt {
     font-family: 'Dancing Script', cursive;
     width: 45%;
@@ -397,8 +392,7 @@ hr.prajituri {
 
 
 footer {
-    text-color: var(--text-muted);
-
+    color: var(--text-muted);
     padding-left: var(--padding-intern);
     padding-right: var(--padding-intern);
     padding-top: 1rem;
