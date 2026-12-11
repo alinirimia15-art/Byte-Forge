@@ -1,0 +1,187 @@
+@page {
+    size: A4 portrait;
+}
+
+@page :left {
+    margin: 2cm 1cm 2cm 2cm;
+}
+
+@page :right {
+    margin: 2cm 2cm 2cm 1cm;
+}
+
+@media print {
+    #banner-print {
+        display: block;
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        box-sizing: border-box;
+        border: 3px double #000;
+        padding: 0.4rem 0.6rem;
+        text-align: center;
+        font-weight: bold;
+        background: #fff;
+        z-index: 50;
+    }
+
+    #watermark-print {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 60vw;
+        height: 10vh;
+        text-align: center;
+        pointer-events: none;
+        z-index: 9999;
+        line-height: 1.1;
+        font-size: 4.5vh;
+        font-weight: bold;
+        color: rgba(0, 0, 0, 0.3);
+    }
+
+    #watermark-print span {
+        display: block;
+    }
+
+    html {
+        max-width: 100% !important;
+        overflow-x: clip !important;
+    }
+
+    body {
+        position: relative;
+        display: flex !important;
+        flex-direction: column !important;
+        margin: 0;
+        padding: 0;
+        background: #fff !important;
+        color: #000 !important;
+        max-width: 100% !important;
+        overflow-x: clip !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    table,
+    pre,
+    code {
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+        word-break: break-word !important;
+    }
+
+    img,
+    picture,
+    video,
+    audio,
+    iframe,
+    embed,
+    object,
+    svg,
+    figcaption,
+    .imag-icon,
+    #hamburger,
+    #ch-menu,
+    .container-iframe,
+    #link-top,
+    a[href="#top"],
+    a[href="#inceput"] {
+        display: none !important;
+    }
+
+    main,
+    #grid-pagina,
+    .grid-container,
+    section,
+    article {
+        order: 3;
+        display: block !important;
+        width: 100% !important;
+    }
+
+    a,
+    a:link,
+    a:visited,
+    a:hover,
+    a:active {
+        color: #000 !important;
+        text-decoration: none !important;
+        background: transparent !important;
+    }
+
+    #test {
+        order: 1 !important;
+    }
+
+    h1 {
+        display: block;
+        width: 100%;
+        text-align: center;
+        break-before: avoid;
+    }
+
+    nav {
+        order: 2;
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 3rem 0 0 0 !important;
+        padding-left: 1.5rem !important;
+        list-style-type: disc !important;
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        break-after: page;
+    }
+
+    nav ul.meniu {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        height: auto !important;
+        margin: 3rem 0 0 0 !important;
+        padding-left: 1.5rem !important;
+        list-style-type: disc !important;
+        mask-image: none !important;
+        -webkit-mask-image: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    nav ul.meniu li {
+        display: list-item !important;
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        line-height: 1.5 !important;
+        background: transparent !important;
+    }
+
+    nav ul.meniu li ul {
+        display: block !important;
+        position: static !important;
+        transform: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        padding-left: 1.5rem !important;
+        list-style-type: circle !important;
+    }
+
+    footer,
+    #orar {
+        order: 4;
+        break-before: page;
+    }
+}
