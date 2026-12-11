@@ -1,0 +1,114 @@
+body {
+  --culoare-principala: #3B6AF2;
+  --culoare-secundara: #3AC9F2;
+  --culoare-highlight-deschis: #F2E43A;
+  --culoare-highlight-cald: #F2BF3A;
+  --culoare-rece: #5A6B9D;
+  --text-meniu: #111622;
+  --text-meniu-hover: #ffffff;
+}
+
+nav {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  --latime-buton: 300px;
+  --inaltime-buton: 60px;
+  --culoare-deschisa-meniu: var(--culoare-secundara);
+  --culoare-inchisa-meniu: var(--culoare-principala);
+  background-color: var(--culoare-deschisa-meniu);
+  box-sizing: border-box;
+  z-index: 1000;
+}
+
+#hamburger,
+#ch-menu {
+  display: none;
+}
+
+ul.meniu div.imag-icon {
+  display: none;
+}
+
+/*  submeniu  */
+ul.meniu > li > ul li a, ul.meniu > li > div,
+ul.meniu > li > a {
+  text-decoration: none;
+  color: var(--text-meniu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  height: 100%;
+  cursor: pointer;
+  transition: color 0.4s linear;
+}
+ul.meniu > li > ul li a:hover, ul.meniu > li > div:hover,
+ul.meniu > li > a:hover {
+  color: var(--text-meniu-hover);
+}
+
+ul.meniu {
+  display: flex;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+ul.meniu > li {
+  position: relative;
+  border: 1px solid var(--culoare-inchisa-meniu);
+  background-color: var(--culoare-deschisa-meniu);
+  width: var(--latime-buton);
+  height: var(--inaltime-buton);
+  line-height: var(--inaltime-buton);
+  text-align: center;
+  font-weight: bold;
+  transition: background-color 0.4s linear;
+  box-sizing: border-box;
+}
+ul.meniu > li #acasa {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: color 0.4s linear;
+}
+ul.meniu > li > ul {
+  display: block;
+  padding: 0;
+  margin: 0;
+  margin-left: -1px;
+  list-style-type: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  min-width: calc(var(--latime-buton) + 2px);
+  z-index: 3;
+  transform: translateX(-50%) scale(0);
+  transform-origin: 50% 0%;
+  opacity: 0;
+  transition: transform 0.4s linear, opacity 0.4s linear;
+}
+ul.meniu > li > ul li {
+  border: 1px solid var(--culoare-inchisa-meniu);
+  background-color: var(--culoare-deschisa-meniu);
+  white-space: nowrap;
+  padding: 0 0.6rem;
+  box-sizing: border-box;
+  transition: background-color 0.4s linear;
+}
+ul.meniu > li > ul li:hover {
+  background-color: var(--culoare-inchisa-meniu) !important;
+}
+ul.meniu > li:hover, ul.meniu > li:focus-within {
+  background-color: var(--culoare-inchisa-meniu);
+}
+ul.meniu > li:hover #acasa, ul.meniu > li:focus-within #acasa {
+  max-width: 6rem;
+  opacity: 1;
+}
+ul.meniu > li:hover > ul, ul.meniu > li:focus-within > ul {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}/*# sourceMappingURL=nav1.css.map */

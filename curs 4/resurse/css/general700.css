@@ -40,12 +40,12 @@ main {
     max-width: 100%;
 }
 
-*,
+/* *,
 *:before,
 *:after {
     animation: none !important;
     animation-duration: 0.1s !important;
-}
+} */
 
 .tabel-scroll {
   overflow-x: auto;

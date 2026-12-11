@@ -1,48 +1,68 @@
-nav{
-    --latime-buton:100px;
-    --inaltime-buton:25px;
-    --culoare-deschisa-meniu:pink;
-    --culoare-inchisa-meniu:purple;
+
+body {
+    --culoare-principala: #3B6AF2;
+    --culoare-secundara: #3AC9F2;
+    --culoare-highlight-deschis: #F2E43A;
+    --culoare-highlight-cald: #F2BF3A;
+    --culoare-rece: #5A6B9D;
+    --text-meniu: #111622;
+    --text-meniu-hover: #ffffff;
+}
+
+nav {
+    position:fixed;
+    left:0;
+    width: 100%;
+    --latime-buton: 300px;
+    --inaltime-buton: 60px;
+    --culoare-deschisa-meniu: var(--culoare-secundara);
+    --culoare-inchisa-meniu: var(--culoare-principala);
     background-color: var(--culoare-deschisa-meniu);
+    box-sizing: border-box;
+    z-index: 1000;
 }
 
 
-#hamburger, #ch-menu{
+#hamburger,
+#ch-menu {
     display: none;
 }
 
 
-ul.meniu div.imag-icon{
-
+ul.meniu div.imag-icon {
     display: none;
-
 }
 
 /*  submeniu  */
 
+$durata-tranzitie: 0.4s;
+$culori-submeniu: var(--culoare-secundara), var(--culoare-rece);
 
-ul.meniu{
+
+%baza-optiune-meniu {
+    text-decoration: none;
+    color: var(--text-meniu);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    height: 100%;
+    cursor: pointer;
+    transition: color $durata-tranzitie linear;
+
+    &:hover {
+        color: var(--text-meniu-hover);
+    }
+}
+
+ul.meniu {
     display: flex;
     list-style-type: none;
     padding: 0;
     margin: 0;
-    ul{
-        display: none;
-        padding: 0;
-        list-style-type: none;
-        z-index: 3;
+
+    >li {
         position: relative;
-        margin-left: -1px;
-        animation-name: afis_submeniu;
-        animation-duration: 0.5s;
-        animation-timing-function: linear;
-        animation-iteration-count: 1;
-        transform-origin: 50% 0;
-    
-    }
-
-
-    li{
         border: 1px solid var(--culoare-inchisa-meniu);
         background-color: var(--culoare-deschisa-meniu);
         width: var(--latime-buton);
@@ -50,54 +70,76 @@ ul.meniu{
         line-height: var(--inaltime-buton);
         text-align: center;
         font-weight: bold;
-        transition: all 0.5s linear;
+        transition: background-color $durata-tranzitie linear;
         box-sizing: border-box;
 
-        &:hover{
+        >div,
+        >a {
+            @extend %baza-optiune-meniu;
+        }
+
+        #acasa {
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            transition:
+            
+                
+                color $durata-tranzitie linear;
+        }
+
+        >ul {
+            display: block;
+            padding: 0;
+            margin: 0;
+            margin-left: -1px;
+            list-style-type: none;
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            min-width: calc(var(--latime-buton) + 2px);
+            z-index: 3;
+            transform: translateX(-50%) scale(0);
+            transform-origin: 50% 0%;
+            opacity: 0;
+            transition:
+                transform $durata-tranzitie linear,
+                opacity $durata-tranzitie linear;
+
+
+            li {
+                border: 1px solid var(--culoare-inchisa-meniu);
+                background-color: var(--culoare-deschisa-meniu);
+                white-space: nowrap;
+                padding: 0 0.6rem;
+                box-sizing: border-box;
+                transition: background-color $durata-tranzitie linear;
+
+                &:hover {
+                    background-color: var(--culoare-inchisa-meniu) !important;
+                }
+
+                a {
+                    @extend %baza-optiune-meniu;
+                }
+            }
+        }
+
+        &:hover,
+        &:focus-within {
             background-color: var(--culoare-inchisa-meniu);
 
-            ul{
-                display: block;
-            }
-            
-        }
-
-        div, a{
-            text-decoration: none;
-            color:black;
-            display: block;
-            height: 100%;
-            cursor: pointer;
-            transition: all 0.5s linear;
-
-            &:hover{
-                color:white;
+            #acasa {
+                max-width: 6rem;
+                opacity: 1;
             }
 
+            >ul {
+                transform: translateX(-50%) scale(1);
+                opacity: 1;
+                pointer-events: auto;
+            }
         }
-    }
-
-
-}
-
-
-
-
-
-
-
-
-
-
-
-@keyframes afis_submeniu {
-    0%{
-        transform: scaleY(0);
-        opacity: 0;
-    }
-
-    100%{
-        transform: scaleY(1);
-        opacity: 1;
     }
 }
