@@ -1,0 +1,60 @@
+:root {
+  --culoare-link:#3B6AF2;
+  --culoare-link-vizitat: #F2BF3A;
+  --culoare-simbol-extern: #5A6B9D;
+  --culoare-simbol-extern-hover: #F2E43A;
+  --c1: rgba(56, 189, 248, 0.45);
+  --culoare-border-activ: #3AC9F2;
+}
+
+
+a {
+  color: var(--culoare-link);
+}
+
+a:visited {
+  color: var(--c1);
+} 
+
+
+a[href^="http"]:not(.taburi-iframe):not(.taburi-iframe a)::before {
+  content: "⮳";
+  display: inline-block;
+  font-size: 1.5em; 
+  line-height: 1;
+  margin-right: 0.25em;
+  vertical-align: middle;
+  color: var(--culoare-link-vizitat);
+  transition: color 0.25s ease;
+}
+
+
+a[href^="http"]:not(.taburi-iframe):not(.taburi-iframe a):hover::before {
+  color: var(--culoare-simbol-extern-hover);
+}
+
+
+main a:not(nav a):not(.taburi-iframe):not(.taburi-iframe a) {
+  position: relative;
+  display: inline-block;
+  background-image: radial-gradient(
+    var(--culoare-simbol-extern-hover) 0%,
+    var(--culoare-simbol-extern-hover) 40%,
+    transparent 80%,
+    transparent 100%
+  );
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 0% 0%;
+  transition: background-size 0.35s ease;
+}
+
+main a:not(nav a):not(.taburi-iframe):not(.taburi-iframe a):hover {
+  background-size: 100% 100%;
+}
+
+main a:not(nav a):not(.taburi-iframe):not(.taburi-iframe a):active {
+  border: 2px solid var(--culoare-simbol-extern-hover);
+  border-radius: 2px;
+}
+
