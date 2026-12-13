@@ -1,26 +1,16 @@
 {
-  "name": "cofetarie",
+  "name": "ByteForge",
   "version": "1.0.0",
-  "description": "Site pentru o cofetarie",
-  "keywords": [
-    "cofetarie",
-    "prajituri",
-    "fursecuri",
-    "tort de ciocolata"
-  ],
+  "description": "Magazin online dedicat pasionatilor de calculatoare, gaming si productivitate la birou, care comercializeaza componente PC (procesoare, placi video, memorii RAM, unitati de stocare SSD), periferice (tastaturi mecanice, mouse-uri, monitoare, casti) si accesorii de conectica si organizare. Site-ul ofera catalog de produse, ghiduri de compatibilitate, sesiuni de testare si configurare PC, oferte si asistenta tehnica.",
   "license": "ISC",
-  "author": "Irina Ciocan",
+  "author": "Irimia Alin",
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "dependencies": {
-    "bootstrap": "^5.3.8",
     "ejs": "^7.0.2",
-    "express": "^5.3.0",
-    "pg": "^8.23.1",
-    "sass": "^1.107.1",
-    "sharp": "^0.35.5"
+    "express": "^5.3.0"
   }
 }
