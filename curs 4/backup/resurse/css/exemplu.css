@@ -1,9 +1,9 @@
 #box {
-  padding-left: 10%;
+  padding-left: 50%;
   padding-right: 20%;
   color: black;
 }
 
 #box {
-  background: yellow;
+  background: rgb(0, 255, 76);
 }

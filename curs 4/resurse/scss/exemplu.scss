@@ -1,10 +1,10 @@
 %grup-util{ 
-  padding-left:10%;
+  padding-left:50%;
   padding-right:20%;
   color:black;  
 }
 
 #box{
   @extend %grup-util;
-  background:yellow;
+  background:rgb(0, 255, 76);
 }

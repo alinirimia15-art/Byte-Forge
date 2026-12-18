@@ -2,6 +2,7 @@ const express = require("express");
 const path = require("path");
 const fs = require("fs");
 const sharp = require("sharp");
+const sass = require("sass");
 
 const app = express();
 const port = 8080;
@@ -32,8 +33,13 @@ for (const folder of vect_foldere) {
 
 app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 
+const { compileazaToateScss, urmaresteScss } = require("./compilare-scss");
+
 const obGlobal = {
-    obErori: null
+    obErori: null,
+    folderScss: path.join(__dirname, "resurse", "scss"),
+    folderCss:path.join(__dirname, "resurse", "css"),
+    folderBackup: path.join(__dirname, "backup")
 };
 
 function initErori() {
@@ -239,6 +245,9 @@ async function pregatesteGalerie(caleJson) {
     imagini: imaginiProcesate
   };
 }
+
+compileazaToateScss(obGlobal);
+urmaresteScss(obGlobal);
 
 app.listen(port, () => {
     console.log(`Serverul ruleaza la http://localhost:${port}`);
