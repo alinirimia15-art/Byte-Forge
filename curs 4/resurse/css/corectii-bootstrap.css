@@ -1,0 +1,20 @@
+*,
+*::before,
+*::after {
+    box-sizing: content-box;
+}
+
+.taburi-iframe a {
+    box-sizing: border-box;
+    height: auto;
+    min-height: fit-content;
+    overflow: hidden;
+    overflow-wrap: break-word;
+    max-width: 10rem;
+    height: auto;
+  
+}
+
+header {
+    padding-top: 5rem;
+}

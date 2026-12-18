@@ -2,12 +2,16 @@
 .tabel-scroll {
   width: 100%;
   max-width: 100%;
+  min-width: 0;
+   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 #tab-orar {
     caption-side: bottom;
     color: var(--gradient-negru);
-    with: 100%;
+    width: 100%;
+    min-width: 0;
     border: 2px solid var(--culoare-neutru-rece);
     border-collapse: separate;
     border-spacing: 0.5rem;
@@ -22,6 +26,8 @@
 #tab-orar td {
   padding: 0.6rem 0.75rem;
   border: 2px solid var(--border-accent);
+   overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 #tab-orar thead th {

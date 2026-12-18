@@ -1,0 +1,58 @@
+
+$primary: #3B6AF2;         
+$secondary: #3AC9F2;        
+$body-bg: #f8fafc;        
+$body-color: #0f172a;       
+
+
+$theme-colors: (
+  "primary": $primary,
+  "secondary": $secondary,
+  "dark": #0b1120,
+  "light": #e2e8f0
+);
+
+
+$btn-color: #ffffff;
+$btn-border-radius: 0.75rem;
+
+
+$border-radius: 0.75rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1.25rem;
+
+
+$font-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-base: $font-sans-serif;
+$h1-font-size: 2.25rem;
+$h2-font-size: 1.75rem;
+$h3-font-size: 1.35rem;
+
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 820px,
+  lg: 1120px,
+  xl: 1320px,
+  xxl: 1520px
+);
+
+
+@import "bootstrap/scss/bootstrap";
+
+
+[data-bs-theme="dark"],
+.tema-hardware-dark {
+  --bs-body-bg: #0b1120;
+  --bs-body-color: #e2e8f0;
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+
+.tema-hardware-light {
+  --bs-body-bg: #f8fafc;
+  --bs-body-color: #0f172a;
+  background-color: #f8fafc;
+  color: #0f172a;
+}

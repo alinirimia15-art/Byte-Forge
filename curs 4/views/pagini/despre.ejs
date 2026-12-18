@@ -10,10 +10,39 @@
     </head>
     <body>
     <%- include("../fragmente/header.ejs") %>
-    <main> <!--  comentariu -->
+    <main> 
+        <!--  comentariu -->
        <section>
         <h2>despre companie</h2>
        </section>
+
+       <section class="container my-4" id="sectiune-bootstrap">
+  <h1 class="mb-3">Componente Bootstrap customizate</h1>
+
+  <div class="row g-3">
+    <div class="col-12 col-md-6 col-lg-6">
+      <div class="card h-100" data-bs-theme="light">
+        <div class="card-body">
+          <h2 class="card-title h2">Tema deschisă</h2>
+          <p class="card-text">Ilustrează culoarea de fundal, fontul și radius.</p>
+          <button type="button" class="btn btn-primary">Apasa ma</button>
+          <button type="button" class="btn btn-secondary">Detalii</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 col-lg-6">
+      <div class="card h-100" data-bs-theme="dark">
+        <div class="card-body">
+          <h2 class="card-title h2">Tema întunecată</h2>
+          <p class="card-text">A doua temă cu contrast adaptat pe card și butoane.</p>
+          <button type="button" class="btn btn-primary">apasa-ma</button>
+          <span class="badge text-bg-primary ms-2">Nou</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
     </main>
 
     <%- include("../fragmente/footer.ejs") %>

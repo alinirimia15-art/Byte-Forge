@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const sass = require("sass");
 
+
 function rezolvaCaleScss(caleScss, folderScss) {
     if (!caleScss) return null;
     return path.isAbsolute(caleScss)
@@ -44,11 +45,22 @@ function compileazaScss(caleScss, caleCss, obGlobal) {
     const destinatieCss = rezolvaCaleCss(sursaScss, caleCss, obGlobal.folderCss);
     copiazaInBackupCss(destinatieCss, obGlobal.folderBackup);
 
+    const caleNodeModules = path.join(__dirname, "node_modules");
+    const caiBackupNodeModules = obGlobal.folderBackup
+        ? path.join(obGlobal.folderBackup, "..", "node_modules")
+        : null;
+
+    const loadPaths = [
+        obGlobal.folderScss,
+        caleNodeModules,
+        ...(caiBackupNodeModules ? [caiBackupNodeModules] : [])
+    ];
+
     try {
         fs.mkdirSync(path.dirname(destinatieCss), { recursive: true });
         const rezultat = sass.compile(sursaScss, {
             style: "expanded",
-            loadPaths: [obGlobal.folderScss]
+            loadPaths
         });
         fs.writeFileSync(destinatieCss, rezultat.css, "utf8");
     } catch (err) {
