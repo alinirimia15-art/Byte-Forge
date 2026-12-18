@@ -1,0 +1,33 @@
+<section id="galerie-statica" class="galerie-statica">
+  <h2>Galerie</h2>
+  <div class="grid-galerie">
+    <% galerie.imagini.forEach((img) => { %>
+      <figure class="element-galerie">
+        <picture>
+          <source
+            media="(max-width: 600px)"
+            srcset="<%= galerie.caleGalerie %>/mic/<%= img.fisier_imagine %>"
+          >
+          <source
+            media="(max-width: 1000px)"
+            srcset="<%= galerie.caleGalerie %>/mediu/<%= img.fisier_imagine %>"
+          >
+          <img
+            src="<%= galerie.caleGalerie %>/<%= img.fisier_imagine %>"
+            alt="<%= img.altText || img.nume_poza %>"
+            title="<%= img.descriere_poza || img.nume_poza %>"
+          >
+        </picture>
+        <figcaption>
+          <span class="index-roman" aria-hidden="true"></span>
+          <strong><%= img.nume_poza %></strong> — <%= img.descriere_poza %>
+          <% if (img.autor) { %>
+            <span class="atribuire-autor">
+              (Foto: <%= img.autor %><% if (img.licenta) { %>, <%= img.licenta %><% } %><% if (img.sursa_url) { %> — <a href="<%= img.sursa_url %>" target="_blank" rel="noopener">sursă</a><% } %>)
+            </span>
+          <% } %>
+        </figcaption>
+      </figure>
+    <% }); %>
+  </div>
+</section>

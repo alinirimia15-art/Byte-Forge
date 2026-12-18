@@ -1,9 +1,20 @@
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
+const sharp = require("sharp");
 
 const app = express();
 const port = 8080;
+
+const ZILE_SAPTAMANA = [
+  "duminica",
+  "luni",
+  "marti",
+  "miercuri",
+  "joi",
+  "vineri",
+  "sambata"
+];
 
 app.set("view engine", "ejs");
 
@@ -82,11 +93,21 @@ function afisareEroare(res, identificator, titlu, text, imagine) {
     });
 }
 
-app.get(["/", "/index", "/home"], (req, res) => {
+const caleGalerieJson = path.join(__dirname, "resurse", "json", "galerie.json");
+
+app.get(["/", "/index", "/home"], async (req, res) => {
+    try {
+        const galerie = await pregatesteGalerie(caleGalerieJson);
     res.render("pagini/index", {
-        ip: req.ip
+        ip: req.ip,
+        galerie
     });
+} catch (err){
+    console.error("Eroare la incarcarea galeriei" , err);
+    afisareEroare(res, 500);
+}
 });
+
 
 app.get("/favicon.ico", (req, res) => {
     res.sendFile(path.join(__dirname, "resurse", "ico", "favicon", "favicon.ico"));
@@ -105,7 +126,7 @@ app.get("/favicon.ico", (req, res) => {
 // });
 
 
-app.get("/{*pagina}", function (req, res) {
+app.get("/{*pagina}", async function (req, res) {
     const ext = path.extname(req.path);
 
     if (ext === ".ejs") {
@@ -121,6 +142,13 @@ app.get("/{*pagina}", function (req, res) {
     }
 
     const pagina = req.path === "/" ? "/index" : req.path;
+   
+    let galerie = { caleGalerie: "/resurse/imagini/galerie", imagini: [] };
+  try {
+    galerie = await pregatesteGalerie(caleGalerieJson);
+  } catch (err) {
+    console.error("Eroare la incarcarea galeriei:", err);
+  }
 
     res.render("pagini" + pagina, { ip: req.ip }, function (err, rezRandare) {
         if (err) {
@@ -133,10 +161,84 @@ app.get("/{*pagina}", function (req, res) {
             console.error("Eroare randare EJS:", err);
             return afisareEroare(res);
         }
-
         res.send(rezRandare);
     });
 });
+
+// galerie statica
+
+function esteInIntervalZile(intervaleZile, indexZiCurenta) {
+  if (!Array.isArray(intervaleZile)) return false;
+
+  return intervaleZile.some((pereche) => {
+    if (!Array.isArray(pereche) || pereche.length !== 2) return false;
+    const start = ZILE_SAPTAMANA.indexOf(String(pereche[0]).toLowerCase().trim());
+    const end = ZILE_SAPTAMANA.indexOf(String(pereche[1]).toLowerCase().trim());
+    if (start === -1 || end === -1) return false;
+
+
+    if (start <= end) {
+      return indexZiCurenta >= start && indexZiCurenta <= end;
+    }
+    
+
+    return indexZiCurenta >= start || indexZiCurenta <= end;
+  });
+}
+
+async function pregatesteGalerie(caleJson) {
+  const raw = await fs.promises.readFile(caleJson, "utf8");
+  const dateGalerie = JSON.parse(raw);
+
+  const ziCurentaIndex = new Date().getDay();
+  let selectate = (dateGalerie.imagini || []).filter((img) =>
+    esteInIntervalZile(img.intervale_zile, ziCurentaIndex)
+  );
+
+  
+  if (selectate.length % 2 !== 0) {
+    selectate = selectate.slice(0, selectate.length - 1);
+  }
+
+ 
+  const caleRelativa = (dateGalerie.cale_galerie || "").replace(/^\/+/, "");
+  const folderFizic = path.join(__dirname, caleRelativa);
+  const folderMediu = path.join(folderFizic, "mediu");
+  const folderMic = path.join(folderFizic, "mic");
+
+  await fs.promises.mkdir(folderMediu, { recursive: true });
+  await fs.promises.mkdir(folderMic, { recursive: true });
+
+  const imaginiProcesate = await Promise.all(
+    selectate.map(async (img) => {
+      const sursaFisier = path.join(folderFizic, img.fisier_imagine);
+      const outMediu = path.join(folderMediu, img.fisier_imagine);
+      const outMic = path.join(folderMic, img.fisier_imagine);
+
+      if (fs.existsSync(sursaFisier)) {
+        if (!fs.existsSync(outMediu)) {
+          await sharp(sursaFisier).resize({ width: 320 }).toFile(outMediu);
+        }
+        if (!fs.existsSync(outMic)) {
+          await sharp(sursaFisier).resize({ width: 220 }).toFile(outMic);
+        }
+      }
+
+      return {
+        ...img,
+        altText:
+          img.continut_alternativ && String(img.continut_alternativ).trim() !== ""
+            ? img.continut_alternativ
+            : img.nume_poza
+      };
+    })
+  );
+
+  return {
+    caleGalerie: dateGalerie.cale_galerie,
+    imagini: imaginiProcesate
+  };
+}
 
 app.listen(port, () => {
     console.log(`Serverul ruleaza la http://localhost:${port}`);

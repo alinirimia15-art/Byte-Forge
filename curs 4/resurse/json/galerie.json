@@ -1,41 +1,71 @@
 {
-	"cale_galerie":"resurse/imagini/galerie",
-	"imagini": [
-		{
-			"fisier":"briose-frisca.png",
-			"descriere":"Brioșe",
-			"luni":["martie","februarie","noiembrie","aprilie", "decembrie","octombrie"]
-		},
-		{
-			"fisier":"clatite.png",
-			"descriere":"Clătite cu dulceață",
-			"luni":["ianuarie","februarie","iunie","octombrie"]
-			
-		},
-		{
-			"fisier":"gogosi.png",
-			"descriere":"Gogoși glazurate",
-			"luni":["ianuarie","noiembrie","iunie","martie","aprilie"]
-		},
-		{
-			"fisier":"tort-scortisoara.png",
-			"descriere":"Tort cu scorțisoară",
-			
-			"luni":["noiembrie","aprilie", "decembrie"]
-		},
-		{
-			"fisier":"prajitura-ciocolata.png",
-			"descriere":"Prăjitură cu ciocolată",
-			
-			"luni":["noiembrie","aprilie", "decembrie","octombrie"]
-		},
-		{
-			"fisier":"tarta-afine.png",
-			"descriere":"Tartă cu afine"
-		},
-		{
-			"fisier":"tort-trandafiri.png",
-			"descriere":"Tort special"
-		}
-	]
+  "cale_galerie": "/resurse/imagini/galerie",
+  "imagini": [
+    {
+      "fisier_imagine": "a.jpg",
+      "nume_poza": "Placă video RTX",
+      "continut_alternativ": "Placă video dedicată cu sistem de răcire cu trei ventilatoare",
+      "descriere_poza": "Performanță ridicată în gaming și randare 3D.",
+      "intervale_zile": [["luni", "miercuri"], ["joi", "joi"]],
+      "licenta": "CC0"
+    },
+    {
+      "fisier_imagine": "cc by.jpg",
+      "nume_poza": "Hard disk",
+      "continut_alternativ": "Platanul magnetic a unui Hard disk ",
+      "descriere_poza": "Folosit pentru stocat informatii ",
+      "intervale_zile": [["marti", "joi"], ["sambata", "sambata"]],
+      "licenta": "CC BY-NC-SA 2.0",
+      "autor": "Xavier Rosell",
+      "sursa_url": "https://www.flickr.com/photos/auladetecnologia/2604958546/in/photolist-4Yc6qo-4uufXR-5GZwtv-oB5Pya-5Z8V3D-5qPHu8-6ujid-RvuFT-4sdgCb-dCY5M-5rgTWF-4s9d3x-7upMjM-ncweqm-SWmqyZ-4sdfZE-4Y7MZ6-2jq9zXs-4Y7Ert-2cdiPmF-98JFr9-4YciUQ-7oV9Du-4Y7WUr-5qPKuP-4Ycgqo-agxAUA-7ztTy9-4s9dki-5H4QHq-LCfFt-4YbPU7-7iiTcw-5GZtXe-98JFtA-4Y7YyV-6pkB61-98Fxzi-4Y7FL2-5GZw2r-4Yc4XL-5GZybv-5qU4wS-5qztX-3nsf5j-2sjajgt-4Y7JW4-7nSxVp-6r6sGf-9peja"
+    },
+    {
+      "fisier_imagine": "d.jpg",
+      "nume_poza": "Procesor AMD",
+      "continut_alternativ": "Procesor de desktop",
+      "descriere_poza": "Arhitectură eficientă pentru multitasking și sarcini intense.",
+      "intervale_zile": [["luni", "vineri"]],
+      "licenta": "CC0"
+    },
+    {
+      "fisier_imagine": "b.jpg",
+      "nume_poza": "Kit memorie RAM DDR5",
+      "continut_alternativ": "Două module de memorie RAM cu RGB lights",
+      "descriere_poza": "Stabilitate și lățime de bandă optimizată pentru workstation.",
+      "intervale_zile": [["miercuri", "duminica"]],
+      "licenta": "CC0"
+    },
+    {
+      "fisier_imagine": "e.jpg",
+      "nume_poza": "Sursă modulară 80+ Gold",
+      "continut_alternativ": "Sursă de alimentare pentru PC cu cabluri modulare",
+      "descriere_poza": "Alimentare stabilă și wire-management curat în carcasă.",
+      "intervale_zile": [["luni", "duminica"]],
+      "licenta": "CC0"
+    },
+    {
+      "fisier_imagine": "carcasa.jpg",
+      "nume_poza": "Carcasă PC cu airflow optimizat",
+      "continut_alternativ": "Carcasă de calculator cu panou frontal tip mesh",
+      "descriere_poza": "Temperaturi scăzute și spațiu generos pentru componente.",
+      "intervale_zile": [["luni", "duminica"]],
+      "licenta": "CC0"
+    },
+	 {
+      "fisier_imagine": "h.jpg",
+      "nume_poza": "Smartphones",
+      "continut_alternativ": "Modele diverse de telefoane smart",
+      "descriere_poza": "O gama variata de telefoane si gadget-uri.",
+      "intervale_zile": [["luni", "duminica"]],
+      "licenta": "CC0"
+    },
+	{
+      "fisier_imagine": "f.jpg",
+      "nume_poza": "Cooler procesor tip racire lichid",
+      "continut_alternativ": "Ajuta la racirea procesorului si mentinerea unei performante cat mai mari",
+      "descriere_poza": "Temperaturi scăzute și performanta crescuta.",
+      "intervale_zile": [["luni", "duminica"]],
+      "licenta": "CC0"
+    }
+  ]
 }
