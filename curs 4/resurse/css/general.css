@@ -5,6 +5,7 @@
 @import "galerie-statica.css";
 @import "calendar.css";
 @import "link.css";
+@import "hr&reflexie.css";
 
 html {
     /*am setat font-size-ul radacinii; unitatile in rem vor fi relative la acest font-size*/
